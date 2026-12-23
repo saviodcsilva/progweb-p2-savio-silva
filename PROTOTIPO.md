@@ -54,7 +54,7 @@ No Figma, a biblioteca reúne botões, campos de formulário, avisos e linhas da
 
 ## Teste com uma pessoa
 
-**Participante 1** — A tarefa proposta foi cadastrar um cliente no protótipo e conferir se ele aparecia na lista.
+**Érica Fernandes** — A tarefa proposta foi cadastrar um cliente no protótipo e conferir se ele aparecia na lista.
 
 A pessoa considerou o cadastro intuitivo. Disse que as opções estavam visíveis e que os rótulos facilitavam a identificação dos campos.
 
