@@ -26,3 +26,16 @@ label span, .nota { color: #506067; font-weight: 400; font-size: .9rem; }
   .table tbody tr { border-top: 1px solid #ccd9d5; padding-block: .7rem; }
   .table tbody > tr > * { display: block; border: 0; text-align: left; padding: .25rem 0; }
 }
+nav { display: flex; gap: .25rem; }
+nav a { border-radius: 2rem; text-decoration: none; color: white; padding: .55rem .9rem; font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+nav a.active { background: #bbf579; color: #073e39; }
+nav a:focus-visible { outline-color: white !important; }
+.form-select { border-color: #829693; padding-block: .65rem; }
+.btn-outline-primary { --bs-btn-color: #086354; --bs-btn-border-color: #086354; --bs-btn-hover-bg: #086354; }
+.acoes { display: flex; flex-wrap: wrap; justify-content: end; gap: .5rem; }
+@media(max-width:767px) {
+  .acoes { justify-content: start; margin-top: .45rem; }
+  header .container { padding-left: 1rem; background: none; }
+  td[data-label]::before { content: attr(data-label) " · "; color: #506067; }
+}

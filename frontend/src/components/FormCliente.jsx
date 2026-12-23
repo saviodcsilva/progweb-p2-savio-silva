@@ -1,49 +1,46 @@
-import { useEffect } from "react";
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-export default function FormCliente({ onCadastrar, erro, limparAviso }) {
-  const [nome, setNome] = useState('');
-  const [email, setEmail] = useState('');
-  const [telefone, setTelefone] = useState('');
+export default function FormCliente({ item, onSalvar, onCancelar, erro, limparAviso, ocupado }) {
+  const [nome, setNome] = useState(item?.nome ?? '');
+  const [email, setEmail] = useState(item?.email ?? '');
+  const [telefone, setTelefone] = useState(item?.telefone ?? '');
+  const campoEmail = useRef(null);
+  const campoNome = useRef(null);
 
   useEffect(() => {
-    if (erro) document.getElementById(erro.campo).focus();
+    if (item) campoNome.current.focus();
+  }, [item]);
+
+  useEffect(() => {
+    if (erro) campoEmail.current.focus();
   }, [erro]);
 
-  function enviar(evento) {
+  async function enviar(evento) {
     evento.preventDefault();
-    if (onCadastrar({ nome, email, telefone })) {
+    if (await onSalvar({ nome, email, telefone })) {
       setNome('');
       setEmail('');
       setTelefone('');
     }
   }
 
-  function mudar(campo, valor, atualizar) {
-    atualizar(valor);
-    if (!erro || erro.campo === campo) limparAviso();
-  }
-
   return (
-    <form onSubmit={enviar} noValidate>
-      <label htmlFor="nome">Nome completo</label>
-      <input id="nome" className="form-control" autoComplete="name" required
-        value={nome} onChange={(e) => mudar('nome', e.target.value, setNome)}
-        aria-invalid={erro?.campo === 'nome'}
-        aria-describedby={erro?.campo === 'nome' ? 'erro-nome' : undefined} />
-      {erro?.campo === 'nome' && <p className="erro" id="erro-nome">{erro.texto}</p>}
-
-      <label htmlFor="email">E-mail</label>
-      <input id="email" className="form-control" type="email" autoComplete="email" required
-        value={email} onChange={(e) => mudar('email', e.target.value, setEmail)}
-        aria-invalid={erro?.campo === 'email'}
-        aria-describedby={erro?.campo === 'email' ? 'erro-email' : undefined} />
-      {erro?.campo === 'email' && <p className="erro" id="erro-email">{erro.texto}</p>}
-
-      <label htmlFor="telefone">Telefone <span>(opcional)</span></label>
-      <input id="telefone" className="form-control" type="tel" autoComplete="tel"
-        value={telefone} onChange={(e) => mudar('telefone', e.target.value, setTelefone)} />
-      <button className="btn btn-primary w-100 mt-4" type="submit">Cadastrar cliente</button>
+    <form onSubmit={enviar} onChange={limparAviso}>
+      <fieldset disabled={ocupado}>
+        <label htmlFor="nome">Nome completo</label>
+        <input id="nome" ref={campoNome} className="form-control" required autoComplete="name"
+          value={nome} onChange={e => setNome(e.target.value)} />
+        <label htmlFor="email">E-mail</label>
+        <input id="email" ref={campoEmail} className="form-control" required type="email" autoComplete="email"
+          value={email} onChange={e => setEmail(e.target.value)}
+          aria-invalid={Boolean(erro)} aria-describedby={erro ? 'erro-email' : undefined} />
+        {erro && <p id="erro-email" className="erro">{erro.texto}. Use outro endereço.</p>}
+        <label htmlFor="telefone">Telefone <span>(opcional)</span></label>
+        <input id="telefone" type="tel" autoComplete="tel" className="form-control"
+          value={telefone} onChange={e => setTelefone(e.target.value)} />
+        <button className="btn btn-primary w-100 mt-4">{item ? 'Salvar alterações' : 'Cadastrar cliente'}</button>
+        {item && <button type="button" className="btn btn-outline-secondary mt-2 w-100" onClick={onCancelar}>Cancelar</button>}
+      </fieldset>
     </form>
   );
 }

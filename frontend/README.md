@@ -1,2 +1,3 @@
 # Loja Esportiva
-Cadastro e remoção de clientes em React com dados locais. Execute `npm ci` e `npm run dev` nesta pasta. Recarregar a página restaura os três exemplos.
+
+Consulte o [guia na raiz do repositório](../README.md) para iniciar a API, configurar o ambiente e testar as rotas. Execute os comandos npm nesta pasta.

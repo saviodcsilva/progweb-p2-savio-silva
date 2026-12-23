@@ -1,15 +1,12 @@
-export default function ItemCliente({ cliente, onRemover }) {
+import Acoes from './Acoes';
+
+export default function ItemCliente({ cliente, acoes }) {
   return (
     <tr>
       <th scope="row">{cliente.nome}</th>
-      <td>{cliente.email}</td>
-      <td>{cliente.telefone || 'Não informado'}</td>
-      <td>
-        <button type="button" className="btn btn-outline-danger btn-sm"
-          aria-label={`Remover ${cliente.nome}`} onClick={() => onRemover(cliente)}>
-          Remover
-        </button>
-      </td>
+      <td data-label="E-mail">{cliente.email}</td>
+      <td data-label="Telefone">{cliente.telefone || 'Não informado'}</td>
+      <td><Acoes item={cliente} nome={cliente.nome} {...acoes} /></td>
     </tr>
   );
 }
